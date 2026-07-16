@@ -1,0 +1,59 @@
+:root{
+  --bg:#0b1020;--panel:#141a2e;--panel-2:#1b2338;--ink:#eaf0ff;--muted:#93a0c4;
+  --line:#26304d;--accent:#3ac6a2;--accent-ink:#04211a;--up:#3ac6a2;--down:#ff6b6b;
+  --r:14px;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);}
+a{color:inherit;text-decoration:none;}
+
+.topbar{display:flex;align-items:center;gap:24px;padding:14px 28px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--accent);}
+.topnav{display:flex;gap:20px;flex:1;}
+.topnav a{color:var(--muted);font-weight:600;font-size:14px;}
+.topnav a:hover{color:var(--ink);}
+
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px;}
+.screen.narrow{max-width:520px;margin:0 auto;}
+.back{color:var(--muted);font-size:13px;display:inline-block;margin-bottom:12px;}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px;}
+.section-title{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:28px 0 12px;}
+.muted{color:var(--muted);font-size:14px;}
+
+.balance-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+.balance-card .label{color:var(--muted);font-size:13px;}
+.balance-card .big{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px;}
+.balance-actions{display:flex;gap:10px;}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 18px;}
+.card.form{padding:22px;}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:14px;}
+.row:first-child{border-top:0;}
+.right{text-align:right;}
+.up{color:var(--up);} .down{color:var(--down);}
+.empty{padding:20px 0;color:var(--muted);text-align:center;}
+
+label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px;}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink);font-size:15px;font-family:inherit;}
+input:focus,select:focus{outline:none;border-color:var(--accent);}
+.radios{display:flex;gap:10px;flex-wrap:wrap;}
+.radio{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:14px;cursor:pointer;margin:0;color:var(--ink);}
+.radio input{width:auto;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;}
+.btn-primary{background:var(--accent);color:var(--accent-ink);margin-top:20px;}
+.btn-primary:hover{filter:brightness(1.05);}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+.btn-ghost.ok{border-color:var(--accent);color:var(--accent);}
+
+.order-est,.review{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);margin-top:8px;font-size:14px;}
+.order-est{border:0;color:var(--muted);}
+.pill{background:var(--panel-2);border:1px solid var(--line);color:var(--up);padding:3px 10px;border-radius:100px;font-size:12px;font-weight:700;}
+
+.steps{display:flex;gap:10px;margin:16px 0;}
+.step{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:13px;}
+.step.active{border-color:var(--accent);color:var(--accent);}
+.step.done{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+h3{margin:0 0 4px;font-size:17px;}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:700;padding:12px 20px;border-radius:100px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:50;font-size:14px;}

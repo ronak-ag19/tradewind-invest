@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tradewind — Invest &amp; Trade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Tradewind: a fictional stockbroking app used as a Nowik demo codebase.
+     Not a real broker. All data is mock. -->
+<header class="topbar">
+  <a class="brand" href="#/">▲ Tradewind</a>
+  <nav class="topnav">
+    <a href="#/" data-testid="nav-home">Home</a>
+    <a href="#/orders" data-testid="nav-orders">Orders</a>
+    <a href="#/alerts" data-testid="nav-alerts">Alerts</a>
+  </nav>
+  <button class="btn btn-ghost" id="kycPill" data-testid="kyc-pill" onclick="location.hash='#/kyc'">KYC: Pending</button>
+</header>
+
+<main id="app"></main>
+
+<!-- ===== Screen templates (rendered by js/app.js on route change) ===== -->
+
+<template id="screen-home">
+  <section class="screen">
+    <div class="balance-card">
+      <div>
+        <div class="label">Portfolio value</div>
+        <div class="big" data-testid="portfolio-value">₹0.00</div>
+        <div class="muted">Available to invest: <b data-testid="cash-balance">₹0.00</b></div>
+      </div>
+      <div class="balance-actions">
+        <button class="btn btn-primary" data-testid="add-funds-btn" onclick="location.hash='#/add-funds'">Add Funds</button>
+        <button class="btn btn-ghost" data-testid="buy-btn" onclick="location.hash='#/buy'">Buy Stocks</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Your holdings</h2>
+    <div class="card holdings" data-testid="holdings"></div>
+
+    <h2 class="section-title">Watchlist</h2>
+    <div class="card watchlist" data-testid="watchlist"></div>
+  </section>
+</template>
+
+<template id="screen-kyc">
+  <section class="screen narrow">
+    <a class="back" href="#/">← Back</a>
+    <h1>Complete your KYC</h1>
+    <p class="muted">Verify your identity to start trading. Takes about 2 minutes.</p>
+    <div class="steps" id="kycSteps"></div>
+
+    <form id="kycForm" class="card form">
+      <div data-step="1">
+        <h3>Step 1 · PAN details</h3>
+        <label>Full name (as on PAN)</label>
+        <input data-testid="kyc-name" name="name" placeholder="e.g. Asha Verma" required>
+        <label>PAN number</label>
+        <input data-testid="kyc-pan" name="pan" placeholder="ABCDE1234F" required>
+        <button type="button" class="btn btn-primary" data-testid="kyc-next-1" onclick="kycNext(1)">Continue</button>
+      </div>
+      <div data-step="2" hidden>
+        <h3>Step 2 · Bank account</h3>
+        <label>Account number</label>
+        <input data-testid="kyc-account" name="account" placeholder="Bank account number" required>
+        <label>IFSC code</label>
+        <input data-testid="kyc-ifsc" name="ifsc" placeholder="e.g. HDFC0001234" required>
+        <button type="button" class="btn btn-primary" data-testid="kyc-next-2" onclick="kycNext(2)">Continue</button>
+      </div>
+      <div data-step="3" hidden>
+        <h3>Step 3 · Review &amp; submit</h3>
+        <p class="muted">Confirm your details and submit for verification.</p>
+        <button type="submit" class="btn btn-primary" data-testid="kyc-submit">Submit KYC</button>
+      </div>
+    </form>
+  </section>
+</template>
+
+<template id="screen-add-funds">
+  <section class="screen narrow">
+    <a class="back" href="#/">← Back</a>
+    <h1>Add funds</h1>
+    <p class="muted">Move money into your Tradewind account to invest.</p>
+    <form id="addFundsForm" class="card form">
+      <label>Amount (₹)</label>
+      <input data-testid="funds-amount" name="amount" type="number" min="1" placeholder="5000" required>
+      <label>Payment method</label>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="method" value="UPI" checked> UPI</label>
+        <label class="radio"><input type="radio" name="method" value="Net Banking"> Net Banking</label>
+        <label class="radio"><input type="radio" name="method" value="Card"> Debit Card</label>
+      </div>
+      <button type="submit" class="btn btn-primary" data-testid="funds-submit">Add Funds</button>
+    </form>
+  </section>
+</template>
+
+<template id="screen-buy">
+  <section class="screen narrow">
+    <a class="back" href="#/">← Back</a>
+    <h1>Place a buy order</h1>
+    <div class="card form">
+      <label>Choose a stock</label>
+      <select data-testid="buy-symbol" id="buySymbol"></select>
+      <label>Quantity</label>
+      <input data-testid="buy-qty" id="buyQty" type="number" min="1" value="1">
+      <label>Order type</label>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="ordertype" value="Market" checked> Market</label>
+        <label class="radio"><input type="radio" name="ordertype" value="Limit"> Limit</label>
+      </div>
+      <div class="order-est">Estimated cost: <b data-testid="buy-estimate">₹0.00</b></div>
+      <button type="button" class="btn btn-primary" data-testid="buy-review" onclick="reviewOrder()">Review Order</button>
+    </div>
+  </section>
+</template>
+
+<template id="screen-alerts">
+  <section class="screen narrow">
+    <a class="back" href="#/">← Back</a>
+    <h1>Price alerts</h1>
+    <p class="muted">Get notified when a stock crosses your target price.</p>
+    <form id="alertForm" class="card form">
+      <label>Stock</label>
+      <select data-testid="alert-symbol" id="alertSymbol"></select>
+      <label>Notify me when price is</label>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="cond" value="above" checked> Above</label>
+        <label class="radio"><input type="radio" name="cond" value="below"> Below</label>
+      </div>
+      <label>Target price (₹)</label>
+      <input data-testid="alert-price" name="price" type="number" min="1" placeholder="2500" required>
+      <button type="submit" class="btn btn-primary" data-testid="alert-submit">Set Alert</button>
+    </form>
+    <h2 class="section-title">Active alerts</h2>
+    <div class="card" id="alertList" data-testid="alert-list"></div>
+  </section>
+</template>
+
+<template id="screen-orders">
+  <section class="screen narrow">
+    <a class="back" href="#/">← Back</a>
+    <h1>Your orders</h1>
+    <div class="card" id="orderList" data-testid="order-list"></div>
+  </section>
+</template>
+
+<!-- Success dialog shown after an action completes -->
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
