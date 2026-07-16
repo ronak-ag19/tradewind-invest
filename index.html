@@ -49,7 +49,7 @@
   <section class="screen narrow">
     <a class="back" href="#/">← Back</a>
     <h1>Complete your KYC</h1>
-    <p class="muted">Verify your identity to start trading. Takes about 2 minutes.</p>
+    <p class="muted">Verify your identity to start trading. Takes about 3 minutes.</p>
     <div class="steps" id="kycSteps"></div>
 
     <form id="kycForm" class="card form">
@@ -70,7 +70,17 @@
         <button type="button" class="btn btn-primary" data-testid="kyc-next-2" onclick="kycNext(2)">Continue</button>
       </div>
       <div data-step="3" hidden>
-        <h3>Step 3 · Review &amp; submit</h3>
+        <h3>Step 3 · Address details</h3>
+        <label>Residential address</label>
+        <input data-testid="kyc-address" name="address" placeholder="e.g. 42 Marine Drive" required>
+        <label>City</label>
+        <input data-testid="kyc-city" name="city" placeholder="e.g. Mumbai" required>
+        <label>PIN code</label>
+        <input data-testid="kyc-pin" name="pin" placeholder="e.g. 400020" required>
+        <button type="button" class="btn btn-primary" data-testid="kyc-next-3" onclick="kycNext(3)">Continue</button>
+      </div>
+      <div data-step="4" hidden>
+        <h3>Step 4 · Review &amp; submit</h3>
         <p class="muted">Confirm your details and submit for verification.</p>
         <button type="submit" class="btn btn-primary" data-testid="kyc-submit">Submit KYC</button>
       </div>

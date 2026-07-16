@@ -70,7 +70,7 @@ function renderKyc() {
 }
 function paintKycSteps() {
   const wrap = document.getElementById('kycSteps');
-  if (wrap) wrap.innerHTML = [1, 2, 3].map((n) =>
+  if (wrap) wrap.innerHTML = [1, 2, 3, 4].map((n) =>
     `<span class="step ${n === kycStep ? 'active' : n < kycStep ? 'done' : ''}">${n}</span>`).join('');
 }
 window.kycNext = function (from) {
